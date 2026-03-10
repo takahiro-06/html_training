@@ -18,6 +18,16 @@
  <!-- ブラウザUIの色（ライト/ダークで出し分け） -->
  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
  <meta name="theme-color" content="#0b1022"  media="(prefers-color-scheme: dark)">
+
+  <!-- Pssword -->
+ <script>
+  var pass = prompt("パスワードを入力してください");
+
+  if(pass != "0619"){
+   alert("パスワードが正しくありません");
+   location.href="about:blank";
+  }
+ </script> 
 </head>
 
 <body>
@@ -133,3 +143,4 @@
   </section>
  </main>
 </body>
+
