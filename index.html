@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>【自己紹介】額賀　貴大</title>
+ <meta name="description" content="額賀　貴大の自己紹介ページ。(HTML勉強用)">
+ <link rel="stylesheet" href="style.css">
+ 
+ <!-- ファビコン（SVGがあれば最優先で使われる） -->
+ <link rel="icon" type="image/svg+xml" href="favicon.svg">
+ 
+ <!-- 古い環境や一部の場面向けフォールバック（あとで用意でもOK） -->
+ <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+ <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+ 
+ <!-- ブラウザUIの色（ライト/ダークで出し分け） -->
+ <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+ <meta name="theme-color" content="#0b1022"  media="(prefers-color-scheme: dark)">
+</head>
+
+<body>
+ <a href="#main" class="skip">メインへスキップ</a>
+ <header id="top">
+  <h1>額賀　貴大(自己紹介　練習用)</h1>
+  
+  <nav aria-label="主要ナビゲーション">
+  
+   <a href="#about">自己紹介</a>
+   <a href="#hobbies">趣味</a>
+   <a href="#goals">目標</a>
+  </nav>
+ </header>
+ 
+ <main id="main">
+  <section id="about" aria-labelledby="about-title">
+   <h2 id="about-title">【自己紹介】</h2>
+   <p>私は、HTMLを学習中の額賀　貴大(ぬかが　たかひろ)といいます。</p>
+   <p>犬です</p>
+   
+   <figure>
+    <img src="IMG_0453.jpg" 
+         alt="ジョンとモコが並んで散歩している" 
+         width="1280" height="720" 
+         loading="lazy" decoding="async">
+    <figcaption>愛犬です。かわいいですよね？ですよね？</figcaption>
+   </figure>
+  </section>
+  
+  <section id="hobbies" aria-labelledby="hobbies-title">
+   <h2 id="hobbies-title">【趣味】</h2>
+    
+    <dl class="profile-dl">
+     
+     <dt>車</dt>
+      <dd>
+       <p>週末はドライブへ。</p>
+       <ul>
+        <li>ドライブ：夜行き先を決めずに走るのがベスト</li>
+        <li>やってみたい事：車中泊</li>
+       </ul>
+      </dd>
+     
+     <dt>サッカー</dt>
+     <dd><p>主に海外クラブの観戦。特にプレミアリーグが好きです。</p></dd>
+     <dd>
+      <p><span class="label">好きなチーム：</span>アーセナル。</p>
+     </dd>
+     <dd>
+      <p><a href="https://www.goal.com/jp/%E3%83%AA%E3%82%B9%E3%83%88/uefa-champions-league-schedule/rlq97blj7n6m1e5owxruh0ub2#cs90011f3cd00ba6ce" target="_blank" rel="noopener noreferrer">Goal(サッカー情報サイト)</a>で日程を確認</p>
+     </dd>
+     
+     <dt>銭湯</dt>
+     <dd>
+      <p>銭湯巡り。【サウナ→水風呂→外気浴】はやっぱり気持ちいいですね。</p>
+      <ul>
+       <li>よく行く時間帯：夜</li>
+       <li>好きな温度帯：サウナ93~98℃／水風呂15~17℃</li>
+      </ul>
+      <figure>
+       <img src="map1.jpg" 
+            alt="銭湯「キング＆クイーン」場所を示す地図" 
+            loading="lazy" decoding="async">
+       <figcaption>最近のヒット：キング＆クイーン</figcaption>
+      </figure>
+     </dd>
+     <dd>
+      <p>
+       参考：<a href="https://www.1010.or.jp/map/" target="_blank" rel="noopener noreferrer">東京の銭湯一覧</a>
+      </p>
+     </dd>
+    </dl>
+  </section>
+  
+  <section id="goals" aria-labelledby="goals-title">
+   <h2 id="goals-title">【目標】</h2>
+   
+   <dl class="goals-dl">
+   
+    <dt><span class="label">初級</span></dt>
+    <dd>
+     <ul>
+      <li>目的：HTMLに触れてみる</li>
+      <li>制作物：自己紹介文</li>
+      <li>得られること：HTMLの基礎的な知識</li>
+     </ul>
+    </dd>
+   
+    <dt><span class="label">中級</span></dt>
+    <dd>
+     <ul>
+      <li>目的：より実践的な知識をつける</li>
+      <li>制作物：Webサイト模写コーディング</li>
+      <li>得られること：実践的なHTMLの知識</li>
+     </ul>
+    </dd>
+   </dl>
+  <form action="#" method="post" novalidate>
+    <dl>
+    <dt><label for="name">名前</label></dt>
+    <dd><input type="text" id="name" name="your-name" autocomplete="name"></dd>
+
+    <dt><label for="email">E-mail</label></dt>
+    <dd><input type="email" id="email" name="your-email" autocomplete="email"></dd>
+
+    <dt><label for="message">Message</label></dt>
+    <dd><textarea id="message" name="your-message" rows="4"></textarea></dd>
+    </dl>
+
+    <p><button type="submit">送信（学習用）</button></p>
+   </form>
+  </section>
+ </main>
+</body>

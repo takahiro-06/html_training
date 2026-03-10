@@ -1,0 +1,138 @@
+/* ========== 0) トークン（色・余白・幅） ========== */
+:root{
+  --fg:#111;          /* 文字色 */
+  --muted:#6b7280;    /* 補助テキスト */
+  --bg:#ffffff;       /* 背景 */
+  --card:#ffffff;     /* カード背景 */
+  --border:#e5e7eb;   /* 罫線 */
+  --accent:#2563eb;   /* アクセント（リンク/ボタン） */
+
+  --space-1:.25rem;   /* 4px  */
+  --space-2:.5rem;    /* 8px  */
+  --space-3:.75rem;   /* 12px */
+  --space-4:1rem;     /* 16px */
+  --space-6:1.5rem;   /* 24px */
+  --space-8:2rem;     /* 32px */
+
+  --container: 800px; /* 行幅 */
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --fg:#e5e7eb; --muted:#9ca3af; --bg:#0b1022; --card:#111827; --border:#334155; --accent:#60a5fa;
+  }
+}
+
+/* ========== 1) ベースリセット/タイポ ========== */
+*,*::before,*::after{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0; color:var(--fg); background:var(--bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  font-size:16px; line-height:1.7;
+  -webkit-text-size-adjust:100%;
+}
+img,svg,video{ max-width:100%; height:auto; display:block; }
+p{ margin:0 0 var(--space-3); }
+h1,h2,h3{ margin:0 0 var(--space-4); line-height:1.3; font-weight:700; }
+h1{ font-size:1.75rem; }  /* 28px */
+h2{ font-size:1.375rem; } /* 22px */
+h3{ font-size:1.125rem; } /* 18px */
+ul,ol{ margin: var(--space-2) 0; padding-left:1.2rem; }
+li + li{ margin-top:.25em; }
+
+/* リンクの見やすさ */
+a{ color:var(--accent); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+a:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:6px; }
+
+/* スキップリンク（Tabで表示） */
+.skip{
+  position:absolute; left:-999px; top:0;
+  background:#000; color:#fff; padding:6px 10px; border-radius:8px;
+}
+.skip:focus{ left:16px; top:16px; }
+
+/* ========== 2) レイアウトの器 ========== */
+header, main, footer{
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+}
+section + section{ margin-top: var(--space-8); }
+
+/* ヘッダー：タイトル｜ナビ 横並び（小幅は縦積み） */
+header#top{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:.75rem; flex-wrap:wrap;
+}
+header#top h1{ margin:0; line-height:1.2; }
+
+/* ナビの並びと余白 */
+header#top nav a{
+  display:inline-block; padding:.25rem .5rem; margin-right:.5rem;
+}
+header#top nav a:last-child{ margin-right:0; }
+
+@media (max-width:520px){
+  header#top{ flex-direction:column; align-items:flex-start; }
+  header#top nav a{ padding:.35rem .5rem; }
+}
+
+/* ========== 3) 画像/図版 ========== */
+figure{ margin: var(--space-4) 0; }
+figcaption{ color:var(--muted); font-size:.95rem; margin-top:.3rem; }
+
+/* ========== 4) 定義リスト（趣味/目標） ========== */
+.profile-dl, .goals-dl{
+  display:grid;
+  grid-template-columns: max-content 1fr; /* ラベル｜内容 */
+  gap: var(--space-2) var(--space-4);
+  margin:0;
+}
+.profile-dl dt, .goals-dl dt{ font-weight:600; }
+.profile-dl dd, .goals-dl dd{ margin:0; }
+
+/* dd 内の段落や図の間に少し余白 */
+.profile-dl dd > * + *, .goals-dl dd > * + *{ margin-top:.4em; }
+
+/* スマホは1列に */
+@media (max-width:640px){
+  .profile-dl, .goals-dl{ grid-template-columns: 1fr; }
+  .profile-dl dt, .goals-dl dt{ margin-top:.5rem; }
+}
+
+/* ========== 5) フォーム ========== */
+form dl{
+  display:grid;
+  grid-template-columns: 8rem 1fr; /* ラベル幅｜入力 */
+  gap: .5rem 1rem;
+  margin: var(--space-6) 0 var(--space-4);
+}
+form dt{ align-self:center; font-weight:600; }
+form dd{ margin:0; }
+
+input[type="text"], input[type="email"], textarea{
+  width:100%; padding:.55rem .7rem;
+  border:1px solid var(--border); border-radius:8px;
+  background:var(--card); color:var(--fg); outline:none;
+}
+input:focus, textarea:focus{
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 25%, transparent);
+}
+
+button{
+  appearance:none; border:none; border-radius:10px;
+  background:var(--accent); color:#fff;
+  padding:.6rem 1rem; font-weight:600; cursor:pointer;
+}
+button:hover{ filter: brightness(1.05); }
+button:active{ transform: translateY(1px); }
+button:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+
+/* 狭い幅ではラベルの上に入力を重ねる */
+@media (max-width:560px){
+  form dl{ grid-template-columns: 1fr; }
+  form dt{ margin-top:.25rem; }
+}
